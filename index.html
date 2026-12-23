@@ -111,6 +111,7 @@ const CONFIG = {
   title: "Vision Editor",
   logo: "",
   showreel: "Videos/Maya%20yek%20pishachini%20intro.mp4.mp4",
+  showreelPoster: "Videos/thumbnails/showreel.jpg",
   videos: [
     { title: "Dress to Impress Intro", url: "Videos/Dress%20to%20impress%20Intro.mp4.mp4", type: "long", views: "" },
     { title: "School Boy Run Away Intro", url: "Videos/School%20boy%20run%20away%20intro.mp4.mp4", type: "long", views: "" },
@@ -165,14 +166,16 @@ function parse(u) {
   if (m) return { t: "yt", id: m[1] };
   return /\.(mp4|webm|mov|m4v|ogg)(\?|$)/i.test(u) ? { t: "file", src: u } : null;
 }
-const thumb = u => { const p = parse(u); return !p ? "" : p.t === "yt"
+const thumb = (u, poster) => { const p = parse(u); return !p ? "" : p.t === "yt"
   ? `<img src="https://i.ytimg.com/vi/${p.id}/hqdefault.jpg" alt="" loading="lazy">`
-  : `<video src="${esc(p.src)}#t=0.5" preload="metadata" muted></video>`; };
+  : poster
+    ? `<img src="${esc(poster)}" alt="" loading="lazy">`
+    : `<video src="${esc(p.src)}#t=0.5" preload="metadata" muted></video>`; };
 const player = u => { const p = parse(u); return p.t === "yt"
   ? `<iframe src="https://www.youtube.com/embed/${p.id}?autoplay=1&rel=0" title="Video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen"></iframe>`
   : `<video src="${esc(p.src)}" controls autoplay playsinline></video>`; };
-const frame = (u, label) => `<button class="frame" data-play="${esc(u)}" aria-label="Play ${esc(label)}">${thumb(u)}<span class="play"></span></button>`;
-const card = v => `<article class="card">${frame(v.url, v.title)}<h3>${esc(v.title)}</h3>${v.views ? `<p>${esc(v.views)} views</p>` : ""}</article>`;
+const frame = (u, label, poster) => `<button class="frame" data-play="${esc(u)}" aria-label="Play ${esc(label)}">${thumb(u, poster)}<span class="play"></span></button>`;
+const card = v => `<article class="card">${frame(v.url, v.title, v.poster)}<h3>${esc(v.title)}</h3>${v.views ? `<p>${esc(v.views)} views</p>` : ""}</article>`;
 
 function render() {
   document.title = D.title || CONFIG.title;
@@ -180,7 +183,7 @@ function render() {
   const L = ok.filter(v => v.type !== "reel"), R = ok.filter(v => v.type === "reel");
   const sec = (id, h, body) => `<section${id ? ` id="${id}"` : ""}><h2>${h}</h2>${body}</section>`;
   let h = `<h1>${esc(D.title)}</h1><div class="cta"><p class="tag">Your content deserves to stand out.</p>${D.contact.length ? `<a class="btn" href="#contact">Work with Vision</a>` : ""}</div>`;
-  if (parse(D.showreel)) h += `<div class="film">${frame(D.showreel, "showreel")}</div>`;
+  if (parse(D.showreel)) h += `<div class="film">${frame(D.showreel, "showreel", D.showreelPoster)}</div>`;
   if (L.length) h += sec("long", "Long Form", `<div class="grid">${L.map(card).join("")}</div>`);
   if (R.length) h += sec("reels", "Reels", `<div class="grid reels">${R.map(card).join("")}</div>`);
   if (D.clients.length) h += sec("", "Clients", `<ul class="clients">${D.clients.map(c => `<li><b>${esc(c.name)}</b><span>${esc(c.subs)}</span></li>`).join("")}</ul>`);
