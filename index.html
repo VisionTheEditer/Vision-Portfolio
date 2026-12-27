@@ -189,7 +189,7 @@ const thumb = (u, poster) => { const p = parse(u); return !p ? "" : p.t === "yt"
   ? `<img src="https://i.ytimg.com/vi/${p.id}/hqdefault.jpg" alt="" loading="lazy">`
   : poster
     ? `<img src="${esc(poster)}" alt="" loading="lazy">`
-    : `<video src="${esc(p.src)}#t=0.5" preload="metadata" muted></video>`; };
+    : `<video src="${esc(p.src)}" preload="none" muted></video>`; };
 const player = u => { const p = parse(u); return p.t === "yt"
   ? `<iframe src="https://www.youtube.com/embed/${p.id}?autoplay=1&rel=0" title="Video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen"></iframe>`
   : `<video src="${esc(p.src)}" controls autoplay playsinline></video>`; };
