@@ -129,7 +129,7 @@ const CONFIG = {
     { title: "Detrax Edit", url: "Videos/Detrax%20Edit.mp4", type: "long", views: "" },
     { title: "Maya Yek Pishachini Reel.mp4", url: "Videos/Maya%20yek%20pishachini%20Reel.mp4.mp4", type: "reel", views: "" },
     { title: "School Boy Run Away Reel.mp4", url: "Videos/School%20boy%20run%20away%20reel.mp4.mp4", type: "reel", views: "" },
-    { title: "Timeline Reel.mp4", url: "Videos/Timeline%20reel.mp4.mp4", type: "reel", views: "" }
+    { title: "Dress to Impress Intro.mp4", url: "Videos/Dress%20to%20Impress%20Intro.mp4.mp4", type: "long", views: "" }
   ],
   clients: [],
   stats: [],
@@ -144,7 +144,7 @@ const CONFIG = {
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const KEY = "vision-portfolio-3";
-const CONFIG_VERSION = 4;
+const CONFIG_VERSION = 5;
 let saved = {};
 try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
 if (!saved || typeof saved !== "object" || Array.isArray(saved)) saved = {};
@@ -152,7 +152,7 @@ const D = { ...CONFIG, ...saved };
 if (!Array.isArray(D.videos)) D.videos = JSON.parse(JSON.stringify(CONFIG.videos));
 else D.videos = D.videos.filter(v => v && typeof v === "object");
 const dressIndexes = D.videos
-  .map((v, i) => v.title === "Dress to Impress Intro" ? i : -1)
+  .map((v, i) => /^Dress to Impress Intro(?:\.mp4)?$/.test(v.title) ? i : -1)
   .filter(i => i !== -1);
 if (dressIndexes.length > 1) {
   const keepIndex = dressIndexes[dressIndexes.length - 1];
@@ -160,6 +160,7 @@ if (dressIndexes.length > 1) {
 }
 const configChanged = saved.configVersion !== CONFIG_VERSION;
 if (configChanged) {
+  D.videos = D.videos.filter(v => v.url !== "Videos/Timeline%20reel.mp4.mp4");
   const savedUrls = new Set(D.videos.map(v => v.url).filter(Boolean));
   D.videos.push(...CONFIG.videos.filter(v => !savedUrls.has(v.url)));
   if (!saved.showreel) D.showreel = CONFIG.showreel;
