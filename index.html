@@ -126,6 +126,7 @@ const CONFIG = {
   videos: [
     { title: "School Boy Run Away Intro", url: "Videos/School%20boy%20run%20away%20intro.mp4.mp4", type: "long", views: "" },
     { title: "Maya Yek Pishachini Intro", url: "Videos/Maya%20yek%20pishachini%20intro.mp4.mp4", type: "long", views: "" },
+    { title: "Detrax Edit", url: "Videos/Detrax%20Edit.mp4", type: "long", views: "" },
     { title: "Maya Yek Pishachini Reel", url: "Videos/Maya%20yek%20pishachini%20Reel.mp4.mp4", type: "reel", views: "" },
     { title: "School Boy Run Away Reel", url: "Videos/School%20boy%20run%20away%20reel.mp4.mp4", type: "reel", views: "" },
     { title: "Timeline Reel", url: "Videos/Timeline%20reel.mp4.mp4", type: "reel", views: "" }
@@ -143,7 +144,7 @@ const CONFIG = {
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const KEY = "vision-portfolio-3";
-const CONFIG_VERSION = 3;
+const CONFIG_VERSION = 4;
 let saved = {};
 try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
 if (!saved || typeof saved !== "object" || Array.isArray(saved)) saved = {};
