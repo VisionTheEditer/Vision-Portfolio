@@ -224,7 +224,7 @@ document.addEventListener("click", e => {
     p.replaceWith(frame);
     const video = frame.querySelector("video");
     if (video) {
-      video.muted = false;
+      video.muted = true;
       video.volume = 1;
       video.play().catch(error => {
         if (error.name !== "AbortError") console.error("Video playback failed:", error);
