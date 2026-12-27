@@ -188,13 +188,13 @@ function parse(u) {
 const thumb = (u, poster) => { const p = parse(u); return !p ? "" : p.t === "yt"
   ? `<img src="https://i.ytimg.com/vi/${p.id}/hqdefault.jpg" alt="" loading="lazy">`
   : poster
-    ? `<img src="${esc(poster)}" alt="" loading="lazy">`
+    ? `<img src="${esc(poster)}" alt="" loading="eager" decoding="async">`
     : `<video src="${esc(p.src)}" preload="none" muted></video>`; };
 const player = u => { const p = parse(u); return p.t === "yt"
   ? `<iframe src="https://www.youtube.com/embed/${p.id}?autoplay=1&rel=0" title="Video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen"></iframe>`
   : `<video src="${esc(p.src)}" controls playsinline preload="metadata"></video>`; };
 const frame = (u, label, poster) => `<button class="frame" data-play="${esc(u)}" aria-label="Play ${esc(label)}">${thumb(u, poster)}<span class="play"></span></button>`;
-const card = v => `<article class="card">${frame(v.url, v.title, v.poster)}<h3>${esc(v.title)}</h3>${v.views ? `<p>${esc(v.views)} views</p>` : ""}</article>`;
+const POSTERS = {"Videos/School%20boy%20run%20away%20intro.mp4.mp4":"Videos/thumbnails/school-boy-run-away-intro.jpg","Videos/Maya%20yek%20pishachini%20intro.mp4.mp4":"Videos/thumbnails/maya-yek-pishachini-intro.jpg","Videos/Detrax%20Edit.mp4":"Videos/thumbnails/detrax-edit.jpg","Videos/Maya%20yek%20pishachini%20Reel.mp4.mp4":"Videos/thumbnails/maya-yek-pishachini-reel.jpg","Videos/School%20boy%20run%20away%20reel.mp4.mp4":"Videos/thumbnails/school-boy-run-away-reel.jpg","Videos/Dress%20to%20Impress%20Intro.mp4.mp4":"Videos/thumbnails/dress-to-impress-intro.jpg"}; const card = v => `<article class="card">${frame(v.url, v.title, v.poster || POSTERS[v.url])}<h3>${esc(v.title)}</h3>${v.views ? `<p>${esc(v.views)} views</p>` : ""}</article>`;
 
 function render() {
   document.title = D.title || CONFIG.title;
