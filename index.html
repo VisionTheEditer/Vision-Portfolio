@@ -141,7 +141,7 @@ const CONFIG = {
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const KEY = "vision-portfolio-3";
-const CONFIG_VERSION = 1;
+const CONFIG_VERSION = 2;
 let saved = {};
 try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
 if (!saved || typeof saved !== "object" || Array.isArray(saved)) saved = {};
