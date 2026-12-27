@@ -46,7 +46,9 @@ section{padding-top:clamp(56px,9vw,112px)}
 .play:after{content:"";position:absolute;left:27px;top:20px;border-left:20px solid #0b0a1f;border-top:14px solid transparent;border-bottom:14px solid transparent}
 .frame:hover .play{transform:scale(1.1)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:24px}
+.grid:not(.reels){grid-template-columns:repeat(3,minmax(0,1fr))}
 .grid.reels{grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:20px}
+#reels{padding-top:clamp(64px,7vw,96px)}
 .card{background:var(--glass);border:1px solid var(--edge);border-radius:14px;padding:10px 10px 14px;transition:border-color .2s,box-shadow .2s}
 .card:hover{border-color:rgba(255,179,71,.6);box-shadow:0 14px 40px -12px rgba(236,72,153,.5)}
 .card .frame{border-radius:9px}
@@ -82,6 +84,7 @@ footer.end{margin-top:96px;padding-top:20px;border-top:1px solid var(--edge);col
 #ed li{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--edge)}
 #ed li button{margin:0;padding:2px 8px}
 #ed small{display:block;color:var(--mute);margin-top:12px}
+@media(max-width:760px){.grid:not(.reels){grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -123,7 +126,6 @@ const CONFIG = {
   videos: [
     { title: "School Boy Run Away Intro", url: "Videos/School%20boy%20run%20away%20intro.mp4.mp4", type: "long", views: "" },
     { title: "Maya Yek Pishachini Intro", url: "Videos/Maya%20yek%20pishachini%20intro.mp4.mp4", type: "long", views: "" },
-    { title: "Dress to Impress Intro", url: "Videos/Dress%20to%20Impress%20Intro.mp4.mp4", type: "long", views: "" },
     { title: "Maya Yek Pishachini Reel", url: "Videos/Maya%20yek%20pishachini%20Reel.mp4.mp4", type: "reel", views: "" },
     { title: "School Boy Run Away Reel", url: "Videos/School%20boy%20run%20away%20reel.mp4.mp4", type: "reel", views: "" },
     { title: "Timeline Reel", url: "Videos/Timeline%20reel.mp4.mp4", type: "reel", views: "" }
@@ -141,13 +143,20 @@ const CONFIG = {
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const KEY = "vision-portfolio-3";
-const CONFIG_VERSION = 2;
+const CONFIG_VERSION = 3;
 let saved = {};
 try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
 if (!saved || typeof saved !== "object" || Array.isArray(saved)) saved = {};
 const D = { ...CONFIG, ...saved };
 if (!Array.isArray(D.videos)) D.videos = JSON.parse(JSON.stringify(CONFIG.videos));
 else D.videos = D.videos.filter(v => v && typeof v === "object");
+const dressIndexes = D.videos
+  .map((v, i) => v.title === "Dress to Impress Intro" ? i : -1)
+  .filter(i => i !== -1);
+if (dressIndexes.length > 1) {
+  const keepIndex = dressIndexes[dressIndexes.length - 1];
+  D.videos = D.videos.filter((v, i) => v.title !== "Dress to Impress Intro" || i === keepIndex);
+}
 const configChanged = saved.configVersion !== CONFIG_VERSION;
 if (configChanged) {
   const savedUrls = new Set(D.videos.map(v => v.url).filter(Boolean));
